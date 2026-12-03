@@ -233,6 +233,22 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  const cleanUrl = () => history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash) addEventListener('load', () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    cleanUrl();
+  });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    const target = link && document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (target.id === 'main') { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+    cleanUrl();
+  });
+
   const toc = $('#toc');
   const heads = $$('.legal h2[id]');
   heads.forEach(h => {
