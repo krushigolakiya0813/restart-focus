@@ -203,7 +203,7 @@ section[id]{scroll-margin-top:5rem}
         <li><a class="nav-link" href="#how">How it works</a></li>
         <li><a class="nav-link" href="#tour">Tour</a></li>
         <li><a class="nav-link" href="#features">Features</a></li>
-        <li><a class="nav-link" href="#privacy">Privacy</a></li>
+        <li><a class="nav-link" href="privacy">Privacy</a></li>
         <li><a class="nav-link" href="#premium">Premium</a></li>
         <li><a class="nav-link" href="#faq">FAQ</a></li>
       </ul>
@@ -784,7 +784,7 @@ section[id]{scroll-margin-top:5rem}
       <div class="flex items-start gap-3"><svg aria-hidden="true" class="ic mt-0.5 h-5 w-5 text-lime"><use href="#i-download"/></svg><div><p class="font-semibold text-ivory">Export my data</p><p class="text-sm text-mist">One file, whenever you like.</p></div></div>
       <div class="flex items-start gap-3"><svg aria-hidden="true" class="ic mt-0.5 h-5 w-5 text-lime"><use href="#i-trash-2"/></svg><div><p class="font-semibold text-ivory">Delete account and data</p><p class="text-sm text-mist">Removes everything within 30 days.</p></div></div>
     </div>
-    <p class="mt-10 text-center" data-reveal><a class="link-arrow" href="privacy.html">Read the full privacy policy<svg aria-hidden="true" class="ic h-4 w-4"><use href="#i-arrow-up-right"/></svg></a></p>
+    <p class="mt-10 text-center" data-reveal><a class="link-arrow" href="privacy">Read the full privacy policy<svg aria-hidden="true" class="ic h-4 w-4"><use href="#i-arrow-up-right"/></svg></a></p>
   </div>
 </section>
 
@@ -875,9 +875,9 @@ section[id]{scroll-margin-top:5rem}
     <div>
       <p class="text-xs font-semibold uppercase tracking-[.16em] text-mist">Legal</p>
       <ul class="mt-4 space-y-2.5 text-ivory/90">
-        <li><a class="transition-colors hover:text-lime" href="privacy.html">Privacy policy</a></li>
-        <li><a class="transition-colors hover:text-lime" href="terms.html">Terms of service</a></li>
-        <li><a class="transition-colors hover:text-lime" href="privacy.html#delete-account">Delete your account</a></li>
+        <li><a class="transition-colors hover:text-lime" href="privacy">Privacy policy</a></li>
+        <li><a class="transition-colors hover:text-lime" href="terms">Terms of service</a></li>
+        <li><a class="transition-colors hover:text-lime" href="privacy#delete-account">Delete your account</a></li>
         <li><a class="transition-colors hover:text-lime" href="mailto:krushigolakiya0813@gmail.com?subject=Restart">Contact us</a></li>
       </ul>
     </div>
@@ -925,9 +925,10 @@ section[id]{scroll-margin-top:5rem}
   nav.addEventListener('focusin', () => nav.classList.remove('nav-hidden'));
   onScroll();
 
-  const cleanUrl = () => history.replaceState(null, '', location.pathname + location.search);
-  if (location.hash) addEventListener('load', () => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const cleanPath = location.protocol.startsWith('http') ? location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') : location.pathname;
+  const cleanUrl = () => history.replaceState(null, '', cleanPath + location.search);
+  addEventListener('load', () => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
     cleanUrl();
   });
