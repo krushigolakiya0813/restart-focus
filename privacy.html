@@ -135,7 +135,7 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
       <p>To lock the apps you pick, Restart needs to know which app is open. It reads this through Android’s <strong>Usage access</strong>. From it, the app works out which apps you use, how long you use them and how often you try to open a locked app (blocked attempts).</p>
       <p>This information is stored only in the app’s private storage on your phone. It is never sent to us, never shown to friends, and never uploaded, not even when you are signed in.</p>
       <p>Your focus sessions, earned and spent minutes, subjects, Autopilot timetable, reminders and settings are kept on your phone as well. When you are signed in, only the totals described in the next section are saved to your account. If you pick a photo for your own block screen, it stays on your phone too.</p>
-      <p>Uninstalling Restart deletes this data from your phone. If Android’s own device backup is turned on, Android may include it in the backup of your phone that is stored in your Google account. That backup is controlled by Google and by you, and we cannot read it.</p>
+      <p>Uninstalling Restart deletes this data from your phone. Restart leaves its data out of Android’s backup to your Google account, so it is not copied there either.</p>
 
       <h2 id="account">What is saved to your account</h2>
       <p>You can use Restart without an account. Signing in is optional and uses <strong>Sign in with Google</strong>. It keeps your progress safe and turns on friends. When you sign in, we store:</p>
@@ -147,9 +147,9 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
         <li><strong>Current subject while focusing:</strong> the subject name and when the session ends, so friends can see you are focusing right now. It is cleared when the session ends.</li>
         <li><strong>Friends:</strong> your friend requests and friends, people you block, and reports you send about another user.</li>
         <li><strong>Nudges:</strong> the preset encouragements you send and receive, such as “You’ve got this!”. There is no chat.</li>
-        <li><strong>A push token</strong> from Firebase Cloud Messaging, so nudges can reach your phone.</li>
+        <li><strong>A push token</strong> from Firebase Cloud Messaging, so nudges and news about your friend requests can reach your phone. Updates and news from Restart reach every phone through Firebase Cloud Messaging too; you can turn them off in Reminders.</li>
       </ul>
-      <p>Friends see your display name, your focus totals, your streak and the subject you are focusing on right now. They never see which apps you use, or for how long.</p>
+      <p>Friends see your display name, your focus totals, your streak and the subject you are focusing on right now. In the week you start using Restart they also see the day you started. They never see which apps you use, or for how long.</p>
 
       <h2 id="improve">What helps us fix problems</h2>
       <ul>
