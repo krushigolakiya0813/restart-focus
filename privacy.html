@@ -122,7 +122,7 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
       <h2 id="summary">The short version</h2>
       <p>These three lists are the same ones you see in the app under <strong>Me → Settings → Privacy &amp; data</strong>.</p>
       <div class="cards">
-        <div class="card"><strong>Stays on your phone</strong><p>Never uploaded, not even when signed in.</p><ul><li>Which apps you use</li><li>How long you use them</li><li>Blocked attempts</li></ul></div>
+        <div class="card"><strong>Stays on your phone</strong><p>Never uploaded, not even when signed in.</p><ul><li>Which apps you use</li><li>How long you use them</li><li>Blocked attempts</li><li>The websites you block</li></ul></div>
         <div class="card"><strong>Saved to your account when signed in</strong><p>Only these, so you never lose progress.</p><ul><li>Focus totals</li><li>Streak</li><li>Current subject while focusing</li><li>Friends list</li></ul></div>
         <div class="card"><strong>Helps us fix problems</strong><p>Sent without your name or your apps.</p><ul><li>Crash reports</li><li>Anonymous usage: screens, buttons and steps reached</li><li>Purchases, through Google Play and RevenueCat</li></ul></div>
       </div>
@@ -134,6 +134,7 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
       <h2 id="on-your-phone">What stays on your phone</h2>
       <p>To lock the apps you pick, Restart needs to know which app is open. It reads this through Android’s <strong>Usage access</strong>. From it, the app works out which apps you use, how long you use them and how often you try to open a locked app (blocked attempts).</p>
       <p>This information is stored only in the app’s private storage on your phone. It is never sent to us, never shown to friends, and never uploaded, not even when you are signed in.</p>
+      <p>Restart Premium can also close only the short videos in an app (Instagram Reels, YouTube Shorts, Facebook Reels, Snapchat Spotlight) and the websites you list, while you are in a focus session or an Autopilot block. This is off until you switch it on, agree on a screen that explains it, and turn on Restart in Android’s <strong>Accessibility</strong> settings. Restart then uses Android’s AccessibilityService API, during a focus session or an Autopilot block, to see which screen is open in the apps you switched on and, if you listed websites, the address shown in your browser’s address bar, also in private tabs. It compares the address with your list on your phone and forgets it at once. It does not read the page, your messages, passwords or anything you type, and it keeps no history of the sites you visit. Your website list stays on your phone, and nothing Restart sees this way is sent to us or to anyone else.</p>
       <p>Your focus sessions, earned and spent minutes, subjects, Autopilot timetable, reminders and settings are kept on your phone as well. When you are signed in, only the totals described in the next section are saved to your account. If you pick a photo for your own block screen, it stays on your phone too.</p>
       <p>Uninstalling Restart deletes this data from your phone. Restart leaves its data out of Android’s backup to your Google account, so it is not copied there either.</p>
 
@@ -167,12 +168,13 @@ body{background:#0E1815;color:#E4ECE5;overflow-x:clip;-webkit-font-smoothing:ant
         <li><strong>Display over other apps:</strong> to show the block screen over a locked app.</li>
         <li><strong>Notifications:</strong> for the “protection is on” notice, session and break alerts, reminders and nudges.</li>
         <li><strong>Do Not Disturb access</strong> (optional): to turn on Do Not Disturb while an Autopilot mode runs.</li>
+        <li><strong>Accessibility</strong> (optional, Premium): to close Reels, Shorts, Spotlight and the websites you list while you focus, as described under “What stays on your phone”. Restart is not an accessibility tool and uses this access for nothing else.</li>
         <li><strong>Alarms and reminders:</strong> to end a timer or a break at the exact moment.</li>
         <li><strong>Run at startup and in the background:</strong> to keep protection running, also after your phone restarts.</li>
         <li><strong>Internet:</strong> for sign-in, friends, purchases and crash reports.</li>
         <li><strong>Vibration:</strong> for small touch feedback.</li>
       </ul>
-      <p>Restart does not use Android’s Accessibility service. It does not access your contacts, messages, notification contents, location, camera or microphone.</p>
+      <p>Restart does not access your contacts, messages, notification contents, location, camera or microphone.</p>
 
       <h2 id="sharing">Who we share data with</h2>
       <p>We do not sell your data and we do not share it for advertising. We use these service providers, who process data for us to run Restart:</p>
